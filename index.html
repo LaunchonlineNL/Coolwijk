@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frank van de Coolwijk Stukadoors — Beuningen | Vakmanschap Sinds 1991</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #1A2744;
+  --navy-mid:    #253660;
+  --navy-licht:  #2E4278;
+  --goud:        #C9A84C;
+  --goud-licht:  #E8C97A;
+  --goud-zacht:  #F5EDD8;
+  --ivoor:       #FAF8F3;
+  --wit:         #FFFFFF;
+  --tekst:       #1A2744;
+  --tekst-mid:   #4A5878;
+  --tekst-licht: #8A95AA;
+  --lijn:        #D8CEBC;
+
+  --font-display: 'EB Garamond', serif;
+  --font-body:    'Jost', sans-serif;
+  --radius:       3px;
+  --max:          1140px;
+  --ps:           96px 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ivoor); color: var(--tekst); font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+/* NAV */
+.nav { position: sticky; top: 0; z-index: 100; background: var(--navy); border-bottom: 1px solid var(--navy-mid); }
+.nav__inner { max-width: var(--max); margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+.nav__logo { display: flex; flex-direction: column; gap: 1px; }
+.nav__logo-naam { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--goud-licht); letter-spacing: 0.03em; line-height: 1.1; }
+.nav__logo-sub { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.38); letter-spacing: 0.16em; text-transform: uppercase; }
+.nav__links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav__links a { font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.nav__links a:hover { color: var(--goud-licht); }
+.nav__cta { background: var(--goud) !important; color: var(--navy) !important; padding: 9px 20px; border-radius: var(--radius); font-weight: 600 !important; transition: background 0.2s !important; }
+.nav__cta:hover { background: var(--goud-licht) !important; }
+.nav__hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav__hamburger span { display: block; width: 22px; height: 2px; background: rgba(255,255,255,0.7); border-radius: 1px; }
+.nav__mobile { display: none; flex-direction: column; background: var(--navy); border-top: 1px solid var(--navy-mid); padding: 16px 24px 24px; gap: 0; }
+.nav__mobile.open { display: flex; }
+.nav__mobile a { font-size: 14px; color: rgba(255,255,255,0.65); padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.08); letter-spacing: 0.05em; transition: color 0.2s; }
+.nav__mobile a:hover { color: var(--goud-licht); }
+.nav__mob-cta { margin-top: 14px; background: var(--goud) !important; color: var(--navy) !important; text-align: center; padding: 12px; font-weight: 600; border-bottom: none !important; border-radius: var(--radius); }
+
+/* HERO */
+.hero { background: var(--navy); padding: 0; overflow: hidden; }
+.hero__banner { background: var(--goud); padding: 8px 24px; text-align: center; }
+.hero__banner-txt { font-size: 12px; font-weight: 600; color: var(--navy); letter-spacing: 0.1em; text-transform: uppercase; }
+.hero__inner { max-width: var(--max); margin: 0 auto; padding: 72px 24px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.hero__ornament { color: var(--goud); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.hero__ornament::before, .hero__ornament::after { content: ''; display: block; width: 32px; height: 1px; background: var(--goud); opacity: 0.5; }
+.hero__kop { font-family: var(--font-display); font-size: clamp(36px, 4.5vw, 58px); font-weight: 500; color: var(--wit); line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.01em; }
+.hero__kop em { font-style: italic; color: var(--goud-licht); }
+.hero__sub { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.75; margin-bottom: 36px; max-width: 440px; }
+.hero__acties { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-goud { display: inline-block; background: var(--goud); color: var(--navy); font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 14px 28px; border-radius: var(--radius); letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; border: none; cursor: pointer; }
+.btn-goud:hover { background: var(--goud-licht); }
+.btn-outline-goud { display: inline-block; background: transparent; color: var(--goud); font-family: var(--font-body); font-size: 13px; font-weight: 500; padding: 14px 28px; border-radius: var(--radius); border: 1px solid rgba(201,168,76,0.4); letter-spacing: 0.06em; text-transform: uppercase; transition: border-color 0.2s, color 0.2s; cursor: pointer; }
+.btn-outline-goud:hover { border-color: var(--goud); color: var(--goud-licht); }
+.hero__foto { background: var(--navy-mid); border-radius: var(--radius); aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(201,168,76,0.2); }
+.hero__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.15); border-radius: var(--radius); overflow: hidden; margin-top: 14px; }
+.hero__stat { background: var(--navy); padding: 16px 12px; text-align: center; }
+.hero__stat-n { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--goud-licht); display: block; }
+.hero__stat-l { font-size: 10px; color: rgba(255,255,255,0.38); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* AWARD BANNER */
+.award { background: var(--goud-zacht); border-top: 1px solid var(--lijn); border-bottom: 1px solid var(--lijn); padding: 28px 24px; }
+.award__inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; text-align: center; }
+.award__icoon { font-size: 36px; flex-shrink: 0; }
+.award__tekst-groot { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--navy); font-style: italic; }
+.award__tekst-klein { font-size: 12px; color: var(--tekst-mid); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+
+/* OVER ONS */
+.over { padding: var(--ps); background: var(--ivoor); }
+.over__inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.sectie-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--goud); display: block; margin-bottom: 14px; }
+.sectie-kop { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 42px); font-weight: 500; color: var(--tekst); line-height: 1.15; margin-bottom: 22px; }
+.sectie-kop em { font-style: italic; color: var(--navy-mid); }
+.over__tekst { font-size: 15px; color: var(--tekst-mid); line-height: 1.85; margin-bottom: 14px; }
+.over__lijst { list-style: none; margin-top: 22px; display: flex; flex-direction: column; gap: 9px; }
+.over__lijst li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--tekst); }
+.over__lijst-dot { width: 16px; height: 16px; background: var(--goud-zacht); border: 1px solid var(--goud); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8px; color: var(--goud); flex-shrink: 0; margin-top: 4px; font-weight: 700; }
+.over__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.over__foto { background: var(--goud-zacht); border: 1px solid var(--lijn); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; aspect-ratio: 1/1; }
+.over__foto:first-child { grid-column: 1/-1; aspect-ratio: 16/9; }
+.ph { font-size: 12px; color: var(--tekst-licht); text-align: center; padding: 16px; }
+
+/* DIENSTEN */
+.diensten { padding: var(--ps); background: var(--navy); border-top: 1px solid var(--navy-mid); }
+.diensten__header { max-width: var(--max); margin: 0 auto 48px; text-align: center; }
+.diensten__header .sectie-label { color: var(--goud); }
+.diensten__header .sectie-kop { color: var(--wit); }
+.diensten__grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; }
+.dienst { background: var(--navy); padding: 30px 26px; transition: background 0.2s; }
+.dienst:hover { background: var(--navy-mid); }
+.dienst__nr { font-family: var(--font-display); font-size: 38px; font-weight: 400; color: rgba(201,168,76,0.18); line-height: 1; margin-bottom: 12px; }
+.dienst__naam { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--wit); margin-bottom: 10px; }
+.dienst__info { font-size: 13.5px; color: rgba(255,255,255,0.48); line-height: 1.7; }
+
+/* REVIEWS */
+.reviews { padding: var(--ps); background: var(--ivoor); border-top: 1px solid var(--lijn); }
+.reviews__header { max-width: var(--max); margin: 0 auto 48px; text-align: center; }
+.reviews__grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review { background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 28px; }
+.review__sterren { color: var(--goud); font-size: 14px; margin-bottom: 12px; letter-spacing: 1px; }
+.review__txt { font-family: var(--font-display); font-size: 15px; font-style: italic; color: var(--tekst); line-height: 1.75; margin-bottom: 16px; }
+.review__naam { font-size: 12px; font-weight: 600; color: var(--goud); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* GALERIJ */
+.galerij { padding: var(--ps); background: var(--goud-zacht); border-top: 1px solid var(--lijn); border-bottom: 1px solid var(--lijn); }
+.galerij__header { max-width: var(--max); margin: 0 auto 36px; text-align: center; }
+.galerij__grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; gap: 10px; }
+.galerij__item { background: var(--lijn); border-radius: var(--radius); aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border: 1px solid var(--lijn); }
+.galerij__item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+
+/* WERKWIJZE */
+.werkwijze { padding: var(--ps); background: var(--wit); border-top: 1px solid var(--lijn); }
+.werkwijze__header { max-width: var(--max); margin: 0 auto 48px; text-align: center; }
+.werkwijze__stappen { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+.werkwijze__stappen::before { content: ''; position: absolute; top: 20px; left: calc(12.5% + 10px); right: calc(12.5% + 10px); height: 1px; background: var(--lijn); z-index: 0; }
+.stap { text-align: center; position: relative; z-index: 1; }
+.stap__dot { width: 40px; height: 40px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--goud-licht); border: 3px solid var(--ivoor); }
+.stap__naam { font-family: var(--font-display); font-size: 17px; font-weight: 500; color: var(--tekst); margin-bottom: 8px; }
+.stap__info { font-size: 13px; color: var(--tekst-licht); line-height: 1.65; }
+
+/* CONTACT */
+.contact { padding: var(--ps); background: var(--ivoor); border-top: 1px solid var(--lijn); }
+.contact__inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.contact__blok { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+.contact__icoon { width: 38px; height: 38px; background: var(--goud-zacht); border: 1px solid var(--lijn); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.contact__label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goud); margin-bottom: 3px; }
+.contact__val { font-size: 15px; color: var(--tekst); }
+.contact__val a:hover { color: var(--goud); }
+.contact__tijden { background: var(--navy); border-radius: var(--radius); padding: 20px 22px; margin-top: 24px; }
+.contact__tijden-titel { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goud); margin-bottom: 12px; }
+.contact__tijden-rij { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.65); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.contact__tijden-rij:last-child { border-bottom: none; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tekst-licht); display: block; margin-bottom: 4px; }
+.form input, .form textarea, .form select { width: 100%; background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 13px 14px; font-family: var(--font-body); font-size: 14px; color: var(--tekst); outline: none; transition: border-color 0.2s; min-height: 46px; }
+.form input:focus, .form textarea:focus, .form select:focus { border-color: var(--goud); }
+.form textarea { min-height: 108px; resize: vertical; }
+.form__rij { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form__veld { display: flex; flex-direction: column; }
+
+/* FOOTER */
+.footer { background: var(--navy); padding: 44px 24px 28px; border-top: 2px solid var(--goud); }
+.footer__inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 44px; }
+.footer__logo-naam { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--goud-licht); margin-bottom: 6px; }
+.footer__logo-sub { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+.footer__omschr { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.7; }
+.footer__kop { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goud); margin-bottom: 14px; }
+.footer__links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer__links a { font-size: 13px; color: rgba(255,255,255,0.4); transition: color 0.2s; }
+.footer__links a:hover { color: rgba(255,255,255,0.85); }
+.footer__bottom { max-width: var(--max); margin: 28px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer__cr { font-size: 12px; color: rgba(255,255,255,0.22); }
+.footer__kvk { font-size: 11px; color: rgba(255,255,255,0.16); }
+
+@media (max-width: 900px) {
+  :root { --ps: 68px 20px; }
+  .nav__links { display: none; } .nav__hamburger { display: flex; }
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; padding: 56px 20px 64px; }
+  .hero__foto { aspect-ratio: 16/9; }
+  .over__inner { grid-template-columns: 1fr; gap: 40px; }
+  .over__fotos { order: -1; }
+  .diensten__grid { grid-template-columns: 1fr 1fr; }
+  .reviews__grid { grid-template-columns: 1fr 1fr; }
+  .galerij__grid { grid-template-columns: 1fr 1fr 1fr; }
+  .galerij__item:first-child { grid-column: span 1; grid-row: span 1; aspect-ratio: 1/1; }
+  .werkwijze__stappen { grid-template-columns: 1fr 1fr; }
+  .werkwijze__stappen::before { display: none; }
+  .contact__inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+  .footer__inner > :first-child { grid-column: 1/-1; }
+}
+@media (max-width: 480px) {
+  :root { --ps: 52px 16px; }
+  .hero__inner { padding: 44px 16px 52px; }
+  .diensten__grid { grid-template-columns: 1fr; }
+  .reviews__grid { grid-template-columns: 1fr; }
+  .galerij__grid { grid-template-columns: 1fr 1fr; }
+  .galerij__item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+  .werkwijze__stappen { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form__rij { grid-template-columns: 1fr; }
+  .hero__acties { flex-direction: column; }
+  .btn-goud, .btn-outline-goud { text-align: center; }
+  .footer__inner { grid-template-columns: 1fr; }
+  .footer__inner > :first-child { grid-column: auto; }
+  .footer__bottom { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <div class="nav__logo">
+      <span class="nav__logo-naam">Frank van de Coolwijk</span>
+      <span class="nav__logo-sub">Stukadoors · Beuningen · Est. 1991</span>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#over">Over ons</a></li>
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#galerij">Galerij</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav__cta">Offerte aanvragen</a></li>
+    </ul>
+    <button class="nav__hamburger" id="hbg" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="mob">
+    <a href="#over" onclick="s()">Over ons</a>
+    <a href="#diensten" onclick="s()">Diensten</a>
+    <a href="#galerij" onclick="s()">Galerij</a>
+    <a href="#reviews" onclick="s()">Reviews</a>
+    <a href="#contact" class="nav__mob-cta" onclick="s()">Offerte aanvragen</a>
+  </div>
+</nav>
+
+<div class="hero__banner">
+  <p class="hero__banner-txt">🏆 &nbsp;Wereldkampioen Stucadoors — De beste vakman van de wereld, nu in Beuningen</p>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero__inner">
+    <div>
+      <div class="hero__ornament">Stukadoors Beuningen</div>
+      <h1 class="hero__kop">Meer dan 30 jaar<br><em>puur vakmanschap</em></h1>
+      <p class="hero__sub">Frank van de Coolwijk Stukadoors staat al sinds 1991 garant voor excellente kwaliteit — van kleine verbouwingen tot grootschalige restauratieprojecten, voor particulier én bedrijf.</p>
+      <div class="hero__acties">
+        <a href="#contact" class="btn-goud">Offerte aanvragen</a>
+        <a href="#diensten" class="btn-outline-goud">Onze specialisaties</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero__foto"><p class="ph">[ Foto van het team of werkzaamheden ]</p></div>
+      <div class="hero__stats">
+        <div class="hero__stat"><span class="hero__stat-n">1991</span><span class="hero__stat-l">Opgericht</span></div>
+        <div class="hero__stat"><span class="hero__stat-n">30+</span><span class="hero__stat-l">Jaar ervaring</span></div>
+        <div class="hero__stat"><span class="hero__stat-n">🏆</span><span class="hero__stat-l">Wereldkampioen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="award">
+  <div class="award__inner">
+    <div class="award__icoon">🏆</div>
+    <div>
+      <div class="award__tekst-groot">"Nederlands Kampioen én Wereldkampioen Stucadoors"</div>
+      <div class="award__tekst-klein">Frank van de Coolwijk — De beste stucadoor ter wereld</div>
+    </div>
+  </div>
+</div>
+
+<section class="over" id="over">
+  <div class="over__inner">
+    <div>
+      <span class="sectie-label">Over Frank van de Coolwijk</span>
+      <h2 class="sectie-kop">Vakmanschap dat<br><em>generaties meegaat</em></h2>
+      <p class="over__tekst">Frank van de Coolwijk begon zijn carrière met een traditionele stucadoorsopleiding — en al snel bleek dat hij niet zomaar een vakman was. In zijn jonge jaren behaalde hij het Nederlands kampioenschap, om vervolgens op het wereldtoneel als de allerbestste uit de bus te komen: Wereldkampioen Stucadoors.</p>
+      <p class="over__tekst">Sindsdien bouwt Frank met een vakbekwame ploeg al meer dan 30 jaar aan mooie interieurs en gevels voor particulieren, bedrijven en woningbouwcorporaties in Gelderland en omstreken.</p>
+      <ul class="over__lijst">
+        <li><span class="over__lijst-dot">✓</span>Actief sinds 1991 — ruim 30 jaar ervaring</li>
+        <li><span class="over__lijst-dot">✓</span>Ploeg van vakbekwame stucadoors</li>
+        <li><span class="over__lijst-dot">✓</span>Zowel particulier als zakelijk</li>
+        <li><span class="over__lijst-dot">✓</span>Van restauratie tot industrieel spuitwerk</li>
+        <li><span class="over__lijst-dot">✓</span>Gevestigd in Beuningen, actief regionaal</li>
+      </ul>
+    </div>
+    <div class="over__fotos">
+      <div class="over__foto"><p class="ph">[ Teamfoto of projectfoto ]</p></div>
+      <div class="over__foto"><p class="ph">[ Foto 2 ]</p></div>
+      <div class="over__foto"><p class="ph">[ Foto 3 ]</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="diensten" id="diensten">
+  <div class="diensten__header">
+    <span class="sectie-label">Onze Specialisaties</span>
+    <h2 class="sectie-kop">Wat wij voor u <em style="color:var(--goud-licht)">kunnen doen</em></h2>
+  </div>
+  <div class="diensten__grid">
+    <div class="dienst"><div class="dienst__nr">01</div><h3 class="dienst__naam">Raapwerk</h3><p class="dienst__info">Duurzame buitenlaag voor gevels en binnenmuren. Robuust, weerbestendig en tijdloos van uitstraling.</p></div>
+    <div class="dienst"><div class="dienst__nr">02</div><h3 class="dienst__naam">Pleisterwerk</h3><p class="dienst__info">Van behangklaar tot spiegelglad — wij verzorgen ieder type pleisterwerk voor wanden en plafonds.</p></div>
+    <div class="dienst"><div class="dienst__nr">03</div><h3 class="dienst__naam">Schuurwerk &amp; Spachtelputz</h3><p class="dienst__info">Fijne afwerkingen met een egale, strakke uitstraling. Ideaal voor moderne interieurs en renovaties.</p></div>
+    <div class="dienst"><div class="dienst__nr">04</div><h3 class="dienst__naam">Sierpleister</h3><p class="dienst__info">Decoratief stucwerk met structuur en karakter. In talloze varianten voor een uniek interieur.</p></div>
+    <div class="dienst"><div class="dienst__nr">05</div><h3 class="dienst__naam">Cem Colori / Beton ciré</h3><p class="dienst__info">Luxe Italiaanse betonlook-afwerking voor muren, vloeren en meubelen. Tijdloos en exclusief.</p></div>
+    <div class="dienst"><div class="dienst__nr">06</div><h3 class="dienst__naam">Gevelbepleistering &amp; Lijstwerk</h3><p class="dienst__info">Buitengevels en klassieke ornamenten — specialiteit van het huis. Restauratie en nieuwbouw.</p></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews__header">
+    <span class="sectie-label">Klantbeoordelingen</span>
+    <h2 class="sectie-kop">Wat zeggen onze <em>klanten</em>?</h2>
+  </div>
+  <div class="reviews__grid">
+    <div class="review"><div class="review__sterren">★★★★★</div><p class="review__txt">"Bijzonder klantvriendelijk. Snelle reacties van harde werkers en een vlekkeloos eindresultaat. Voor dit bedrijf maak ik een uitzondering en plaats ik graag een recensie."</p><span class="review__naam">Klant via Telefoonboek</span></div>
+    <div class="review"><div class="review__sterren">★★★★★</div><p class="review__txt">"Het vakmanschap en de klant staan echt centraal. Van kleine klus tot grote renovatie — altijd professioneel en netjes. Zeker aan te raden!"</p><span class="review__naam">Particuliere klant · Beuningen</span></div>
+    <div class="review"><div class="review__sterren">★★★★★</div><p class="review__txt">"Frank en zijn team hebben onze woning prachtig afgewerkt. Strak werk, eerlijke prijs en een prettige samenwerking van begin tot eind."</p><span class="review__naam">[ Echte Google review invullen ]</span></div>
+  </div>
+  <p style="text-align:center;margin-top:22px;font-size:11px;color:var(--tekst-licht);font-style:italic;">[ Actuele Google Reviews hier invoegen ]</p>
+</section>
+
+<section class="galerij" id="galerij">
+  <div class="galerij__header">
+    <span class="sectie-label">Fotoboek</span>
+    <h2 class="sectie-kop">Ons werk in <em>beeld</em></h2>
+  </div>
+  <div class="galerij__grid">
+    <div class="galerij__item"><p class="ph">[ Uitgelichte foto ]</p></div>
+    <div class="galerij__item"><p class="ph">[ Foto 2 ]</p></div>
+    <div class="galerij__item"><p class="ph">[ Foto 3 ]</p></div>
+    <div class="galerij__item"><p class="ph">[ Foto 4 ]</p></div>
+    <div class="galerij__item"><p class="ph">[ Foto 5 ]</p></div>
+    <div class="galerij__item"><p class="ph">[ Foto 6 ]</p></div>
+  </div>
+</section>
+
+<section class="werkwijze">
+  <div class="werkwijze__header">
+    <span class="sectie-label">Onze Werkwijze</span>
+    <h2 class="sectie-kop">Van aanvraag tot <em>oplevering</em></h2>
+  </div>
+  <div class="werkwijze__stappen">
+    <div class="stap"><div class="stap__dot">1</div><div class="stap__naam">Contact &amp; intake</div><p class="stap__info">U neemt contact op. Wij reageren snel en plannen een afspraak in.</p></div>
+    <div class="stap"><div class="stap__dot">2</div><div class="stap__naam">Inmeten &amp; offerte</div><p class="stap__info">Vrijblijvende opname ter plaatse en een heldere prijsopgave.</p></div>
+    <div class="stap"><div class="stap__dot">3</div><div class="stap__naam">Uitvoering</div><p class="stap__info">Vakkundig stucwerk door ons ervaren team, altijd met zorg.</p></div>
+    <div class="stap"><div class="stap__dot">4</div><div class="stap__naam">Nette oplevering</div><p class="stap__info">Schone werkplek, prachtig resultaat — precies zoals afgesproken.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact__inner">
+    <div>
+      <span class="sectie-label">Contact</span>
+      <h2 class="sectie-kop">Neem contact <em>op</em></h2>
+      <p style="font-size:15px;color:var(--tekst-mid);margin-bottom:30px;line-height:1.8;">Wilt u een offerte of heeft u een vraag? Neem gerust contact op — wij reageren spoedig.</p>
+      <div class="contact__blok"><div class="contact__icoon">📍</div><div><div class="contact__label">Adres</div><div class="contact__val">Kloosterstraat 18<br>6641 KW Beuningen</div></div></div>
+      <div class="contact__blok"><div class="contact__icoon">📞</div><div><div class="contact__label">Telefoon</div><div class="contact__val"><a href="tel:0246778369">024 677 8369</a> &nbsp;|&nbsp; <a href="tel:0655810660">06-55810660</a></div></div></div>
+      <div class="contact__blok"><div class="contact__icoon">✉️</div><div><div class="contact__label">E-mail</div><div class="contact__val"><a href="mailto:info@coolwijkstukadoors.nl">info@coolwijkstukadoors.nl</a></div></div></div>
+      <div class="contact__tijden">
+        <div class="contact__tijden-titel">Bereikbaar</div>
+        <div class="contact__tijden-rij"><span>Ma t/m vr</span><span>07:00 – 17:00</span></div>
+        <div class="contact__tijden-rij"><span>Zaterdag</span><span>Op afspraak</span></div>
+        <div class="contact__tijden-rij"><span>Zondag</span><span>Gesloten</span></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--tekst);margin-bottom:22px;">Offerte aanvragen</h3>
+      <form class="form" onsubmit="return false;">
+        <div class="form__rij">
+          <div class="form__veld"><label>Naam</label><input type="text" placeholder="Uw naam"></div>
+          <div class="form__veld"><label>Telefoon</label><input type="tel" placeholder="06 — — — —"></div>
+        </div>
+        <div class="form__veld"><label>E-mailadres</label><input type="email" placeholder="uw@email.nl"></div>
+        <div class="form__veld"><label>Gewenste dienst</label>
+          <select><option value="">— Selecteer —</option><option>Raapwerk</option><option>Pleisterwerk</option><option>Schuurwerk</option><option>Sierpleister</option><option>Beton ciré / Cem Colori</option><option>Gevelbepleistering</option><option>Restauratie</option><option>Anders</option></select>
+        </div>
+        <div class="form__veld"><label>Omschrijving</label><textarea placeholder="Omschrijf kort uw klus…"></textarea></div>
+        <button type="submit" class="btn-goud" style="width:100%;padding:15px;font-size:14px;">Aanvraag versturen →</button>
+        <p style="font-size:11px;color:var(--tekst-licht);text-align:center;margin-top:4px;">Vrijblijvend · Reactie binnen 24 uur</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__logo-naam">Frank van de Coolwijk Stukadoors</div>
+      <div class="footer__logo-sub">Beuningen · Gelderland · Est. 1991</div>
+      <p class="footer__omschr">Vakkundig stucwerk voor particulier en bedrijf. Van restauratie tot industrieel spuitwerk — altijd met de precisie van een wereldkampioen.</p>
+    </div>
+    <div>
+      <div class="footer__kop">Diensten</div>
+      <ul class="footer__links">
+        <li><a href="#diensten">Raapwerk</a></li><li><a href="#diensten">Pleisterwerk</a></li>
+        <li><a href="#diensten">Sierpleister</a></li><li><a href="#diensten">Beton ciré</a></li>
+        <li><a href="#diensten">Gevelbepleistering</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__kop">Bedrijf</div>
+      <ul class="footer__links">
+        <li><a href="#over">Over ons</a></li><li><a href="#galerij">Fotoboek</a></li>
+        <li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__cr">© 2025 Frank van de Coolwijk Stukadoors — Beuningen</span>
+    <span class="footer__kvk">KvK: 62817639 · info@coolwijkstukadoors.nl</span>
+  </div>
+</footer>
+<script>
+  document.getElementById('hbg').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+  function s(){document.getElementById('mob').classList.remove('open');}
+</script>
+</body>
+</html>
